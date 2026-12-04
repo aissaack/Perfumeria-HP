@@ -40,7 +40,8 @@ export function ProductDetailPage({ section = 'own', niche = false }: { section?
   const imageUrl = niche && presentation ? NICHE_CARD_IMAGES[presentation.id] : presentation?.imageUrl;
   const showImage = imageUrl && imageUrl !== failedImageUrl;
   const catalogPath = section === 'own' ? '/perfumes-huelepectacular' : niche ? '/catalogo/nicho' : '/catalogo';
-  const backLink = `${catalogPath}${returnSearch}`;
+  const fromSearch = new URLSearchParams(location.search).get('origen') === 'buscar';
+  const backLink = `${fromSearch ? '/buscar' : catalogPath}${returnSearch}`;
   const ownCatalogScrollY: unknown = location.state?.ownCatalogScrollY;
   const returnState = section === 'own' && typeof ownCatalogScrollY === 'number' && Number.isFinite(ownCatalogScrollY) && ownCatalogScrollY >= 0
     ? { ownCatalogScrollY } : undefined;
@@ -49,7 +50,7 @@ export function ProductDetailPage({ section = 'own', niche = false }: { section?
     <div className={`product-detail${section === 'own' ? ' catalog-page--own-theme' : ''}`}>
       <Header demoLabel="Datos de demostración — Nivel 1" />
       <main className="product-detail__main">
-        <Link className="product-detail__back" to={backLink} state={returnState}>← Volver a {section === 'own' ? 'Perfumes Huelepectacular' : niche ? 'Nicho' : 'Catálogo'}</Link>
+        <Link className="product-detail__back" to={backLink} state={returnState}>← Volver a {fromSearch ? 'resultados de búsqueda' : section === 'own' ? 'Perfumes Huelepectacular' : niche ? 'Nicho' : 'Catálogo'}</Link>
         {isLoading && <p role="status">Cargando producto de demostración...</p>}
         {!isLoading && error && <p role="alert">No pudimos cargar el producto. Volvé al catálogo e intentá de nuevo.</p>}
         {!isLoading && !error && (!item || !presentation) && <p role="status">No encontramos esta presentación en el catálogo de demostración.</p>}
