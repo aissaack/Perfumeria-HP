@@ -23,6 +23,7 @@ export function Header({ demoLabel = 'Datos de demostración' }: HeaderProps) {
   const [suggestions, setSuggestions] = useState<Array<{ name: string; section: SearchSection }>>([]);
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
+  const [searchedQuery, setSearchedQuery] = useState<string | null>(null);
   useEffect(() => {
     let active = true;
     const query = draft.trim();
@@ -36,6 +37,7 @@ export function Header({ demoLabel = 'Datos de demostración' }: HeaderProps) {
           brands.set(section + ':' + item.brand.name, { name: item.brand.name, section });
         });
         setSuggestions([...brands.values()].slice(0, 8));
+        setSearchedQuery(query);
       }).catch(() => { if (active) setSuggestions([]); });
     }, 150);
     return () => { active = false; window.clearTimeout(timer); };
@@ -85,9 +87,10 @@ export function Header({ demoLabel = 'Datos de demostración' }: HeaderProps) {
         </nav>
         <form className="hp-header__search" role="search" onSubmit={submitSearch} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setSuggestionsOpen(false); }}>
           <label className="hp-header__sr-only" htmlFor="header-search">Buscar productos</label>
-          <input id="header-search" type="search" placeholder="Buscar perfumes..." value={draft} autoComplete="off" role="combobox" aria-autocomplete="list" aria-expanded={suggestionsOpen && !!draft.trim() && suggestions.length > 0} aria-controls="search-suggestions" aria-activedescendant={suggestionsOpen && activeSuggestion >= 0 ? `search-option-${activeSuggestion}` : undefined} onFocus={() => setSuggestionsOpen(true)} onChange={(event) => { setDraft(event.target.value); setSuggestions([]); setSuggestionsOpen(true); setActiveSuggestion(-1); }} onKeyDown={(event) => { if (event.key === 'Escape') { setSuggestionsOpen(false); setActiveSuggestion(-1); } else if (event.key === 'ArrowDown' && suggestions.length) { event.preventDefault(); setSuggestionsOpen(true); setActiveSuggestion((index) => (index + 1) % suggestions.length); } else if (event.key === 'ArrowUp' && suggestions.length) { event.preventDefault(); setSuggestionsOpen(true); setActiveSuggestion((index) => (index - 1 + suggestions.length) % suggestions.length); } else if (event.key === 'Enter' && suggestionsOpen && activeSuggestion >= 0 && suggestions[activeSuggestion]) { event.preventDefault(); selectSuggestion(suggestions[activeSuggestion]); } }} />
-          {suggestionsOpen && draft.trim() && suggestions.length > 0 && <ul id="search-suggestions" className="hp-header__suggestions" role="listbox">{suggestions.map((suggestion, index) => <li key={suggestion.section + suggestion.name} id={`search-option-${index}`} role="option" aria-selected={index === activeSuggestion} onMouseDown={(event) => event.preventDefault()} onClick={() => selectSuggestion(suggestion)}>{suggestion.name} <span>· {sectionLabels[suggestion.section]}</span></li>)}</ul>}
-          <button type="submit">Buscar</button>
+          <svg className="hp-header__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" /><path d="m16 16 4 4" /></svg>
+          <input id="header-search" type="search" placeholder="Buscar perfumes o marcas…" value={draft} autoComplete="off" role="combobox" aria-autocomplete="list" aria-expanded={suggestionsOpen && !!draft.trim() && suggestions.length > 0} aria-controls="search-suggestions" aria-activedescendant={suggestionsOpen && activeSuggestion >= 0 ? `search-option-${activeSuggestion}` : undefined} onFocus={() => setSuggestionsOpen(true)} onChange={(event) => { setDraft(event.target.value); setSuggestions([]); setSearchedQuery(null); setSuggestionsOpen(true); setActiveSuggestion(-1); }} onKeyDown={(event) => { if (event.key === 'Escape') { setSuggestionsOpen(false); setActiveSuggestion(-1); } else if (event.key === 'ArrowDown' && suggestions.length) { event.preventDefault(); setSuggestionsOpen(true); setActiveSuggestion((index) => (index + 1) % suggestions.length); } else if (event.key === 'ArrowUp' && suggestions.length) { event.preventDefault(); setSuggestionsOpen(true); setActiveSuggestion((index) => (index - 1 + suggestions.length) % suggestions.length); } else if (event.key === 'Enter' && suggestionsOpen && activeSuggestion >= 0 && suggestions[activeSuggestion]) { event.preventDefault(); selectSuggestion(suggestions[activeSuggestion]); } }} />
+          {suggestionsOpen && draft.trim() && suggestions.length > 0 && <ul id="search-suggestions" className="hp-header__suggestions" role="listbox">{suggestions.map((suggestion, index) => <li key={suggestion.section + suggestion.name} id={`search-option-${index}`} role="option" aria-selected={index === activeSuggestion} onMouseDown={(event) => event.preventDefault()} onClick={() => selectSuggestion(suggestion)}>{suggestion.name} <span>{sectionLabels[suggestion.section]}</span></li>)}</ul>}
+          {suggestionsOpen && draft.trim() && suggestions.length === 0 && searchedQuery === draft.trim() && <div className="hp-header__suggestions hp-header__search-hint" role="status">Sin sugerencias. Presioná Enter para buscar.</div>}
         </form>
         <div className="hp-header__demo" aria-label={demoLabel}><span className="hp-header__demo-badge">Demo · {demoLabel}</span></div>
       </div>
