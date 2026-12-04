@@ -105,4 +105,4 @@ Este registro histórico conserva las ramas temporales aunque se eliminen. Los e
 | `feat/general-catalog-products` | Filtros y productos del catálogo general | Integrada y eliminada |
 | `feat/own-perfumes-visual` | Ajustes visuales de Perfumes Huelepectacular | Integrada y eliminada |
 | `feat/github-pages-deploy` | Preparar la demo para GitHub Pages | Integrada y eliminada |
-| `feat/search-without-button` | Evaluar el buscador de la navegación sin botón visible | En desarrollo |
+| `feat/search-without-button` | Evaluar el buscador de la navegación sin botón visible | Integrada, pendiente de eliminación |
