@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
+import { OwnPresentationCard } from '../features/catalog/components/OwnPresentationCard';
 import { getSearchSection, searchCatalog, sectionLabels, sectionPaths } from '../services/catalog/searchCatalog';
 import type { SearchSection } from '../services/catalog/searchCatalog';
 import type { FragranceWithPresentations } from '../types/catalog';
@@ -26,10 +27,10 @@ export function SearchPage() {
     {!loading && !result?.error && sections.map((section) => {
       const items = result?.items.filter((item) => getSearchSection(item) === section) ?? [];
       if (!items.length) return null;
-      return <section key={section} className="search-results__section"><h2>{sectionLabels[section]}</h2><ul>{items.map((item) => {
-        const presentation = item.presentations[0];
-        return <li key={item.id}>{presentation ? <Link to={{ pathname: sectionPaths[section] + '/producto/' + encodeURIComponent(presentation.id), search: '?' + new URLSearchParams({ volver: '?' + new URLSearchParams({ q: query }).toString() }).toString() }}>{item.brand.name} · {item.name}</Link> : <span>{item.brand.name} · {item.name}</span>}</li>;
-      })}</ul><Link to={{ pathname: sectionPaths[section], search: '?' + new URLSearchParams({ q: query }).toString() }}>Ver resultados en {sectionLabels[section]}</Link></section>;
+      return <section key={section} className="search-results__section"><h2>{sectionLabels[section]}</h2><div className="catalog-page__grid catalog-page__grid--general-presentations">{items.map((item) => {
+        const presentation = item.presentations.find((option) => option.format === 'bottle') ?? item.presentations[0];
+        return presentation ? <OwnPresentationCard key={item.id} item={item} presentation={presentation} section={section === 'own' ? 'own' : 'general'} niche={section === 'niche'} returnSearch={'?' + new URLSearchParams({ q: query }).toString()} returnToSearch /> : null;
+      })}</div><Link to={{ pathname: sectionPaths[section], search: '?' + new URLSearchParams({ q: query }).toString() }}>Ver resultados en {sectionLabels[section]}</Link></section>;
     })}
   </main><Footer /></div>;
 }

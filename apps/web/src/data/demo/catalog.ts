@@ -20,7 +20,7 @@ export const DEMO_PRESENTATIONS: ProductPresentation[] = [
 const GENERAL_REFERENCES: Array<{
   id: string; brandId: string; brand: string; name: string; category: Fragrance['category'];
   classifications?: string[]; segments?: string[];
-  presentations: Array<{ format: 'bottle' | 'decant'; sizeMl: number; image: string }>;
+  presentations: Array<{ format: 'bottle' | 'decant'; sizeMl: number; image?: string }>;
 }> = [
   { id: 'demo-lattafa-asad', brandId: 'demo-lattafa', brand: 'Lattafa', name: 'Asad', category: 'masculine', classifications: ['Árabes'], presentations: [
     { format: 'bottle', sizeMl: 100, image: 'Lattafa-asad-hombre-100ml.webp' }, { format: 'decant', sizeMl: 5, image: 'Lattafa-asad-hombre-decant-5ml.webp' },
@@ -65,10 +65,15 @@ const GENERAL_REFERENCES: Array<{
     { format: 'bottle', sizeMl: 100, image: 'town-scent-perhaps-for-her-mujer-100ml.webp' },
   ] },
 ];
+[
+  ...['Asad Bourbon', 'Asad Elixir', 'Asad Zanzibar'].map((name, index) => ({ id: `demo-asad-variant-${index}`, brandId: 'demo-lattafa', brand: 'Lattafa', name, category: 'masculine' as const, classifications: ['Árabes'], presentations: [{ format: 'bottle' as const, sizeMl: 100 }] })),
+  ...['Acqua di Giò Eau de Toilette', 'Acqua di Giò Eau de Parfum', 'Acqua di Giò Profumo', 'Acqua di Giò Absolu', 'Acqua di Giò Absolu Instinct', 'Acqua di Giò Parfum'].map((name, index) => ({ id: `demo-acqua-variant-${index}`, brandId: 'demo-armani', brand: 'Armani', name, category: 'masculine' as const, classifications: ['Diseñador'], presentations: [{ format: 'bottle' as const, sizeMl: 100 }] })),
+  { id: 'demo-rabanne-black', brandId: 'demo-paco-rabanne', brand: 'Paco Rabanne', name: '1 Million Black EDP', category: 'masculine' as const, classifications: ['Diseñador'], presentations: [{ format: 'decant' as const, sizeMl: 5 }] },
+].forEach((reference) => GENERAL_REFERENCES.push(reference));
 GENERAL_REFERENCES.forEach((reference) => {
   DEMO_FRAGRANCES.push({ id: reference.id, name: reference.name, brand: { id: reference.brandId, name: reference.brand }, category: reference.category, classifications: reference.classifications, segments: reference.segments, isDemoData: true, section: 'general' });
   reference.presentations.forEach(({ format, sizeMl, image }) => {
-    DEMO_PRESENTATIONS.push({ id: `${reference.id}-${format}-${sizeMl}`, fragranceId: reference.id, format, sizeMl, priceArs: null, currency: 'ARS', imageUrl: `${import.meta.env.BASE_URL}images/demo/CatalogoGeneraldemo/${image}`, isDemoData: true });
+    DEMO_PRESENTATIONS.push({ id: `${reference.id}-${format}-${sizeMl}`, fragranceId: reference.id, format, sizeMl, priceArs: null, currency: 'ARS', imageUrl: image ? `${import.meta.env.BASE_URL}images/demo/CatalogoGeneraldemo/${image}` : undefined, isDemoData: true });
   });
 });
 
