@@ -18,8 +18,8 @@
   --accent-bg: rgba(185, 160, 126, 0.08);
   
   /* Tipografía */
-  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --heading: var(--sans);
+  --sans: 'Jost', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --heading: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   
   /* Radios */
   --radius-sm: 8px;

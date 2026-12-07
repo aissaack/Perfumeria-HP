@@ -41,6 +41,7 @@ export function CatalogPage({ section = 'general', title, description, niche = f
   const [filtersOpen, setFiltersOpen] = useState(false);
   const filterButtonRef = useRef<HTMLButtonElement>(null);
   const [searchParams, setSearchParams] = useSearchParams();
+  const fragranceId = searchParams.get('fragrance');
   const location = useLocation();
   const restoredLocation = useRef<string | null>(null);
   const filters = useMemo<Omit<CatalogFilters, 'section'>>(() => {
@@ -65,7 +66,9 @@ export function CatalogPage({ section = 'general', title, description, niche = f
   }, [searchParams, section, niche]);
   function setFilters(update: Omit<CatalogFilters, 'section'> | ((current: Omit<CatalogFilters, 'section'>) => Omit<CatalogFilters, 'section'>)) {
     const next = typeof update === 'function' ? update(filters) : update;
-    setSearchParams(buildFilterParams(next));
+    const params = buildFilterParams(next);
+    if (fragranceId && next.query === filters.query && next.query.trim()) params.set('fragrance', fragranceId);
+    setSearchParams(params);
   }
   const [options, setOptions] = useState<FragranceWithPresentations[]>([]);
   useEffect(() => {
@@ -93,7 +96,7 @@ export function CatalogPage({ section = 'general', title, description, niche = f
       try {
         const results = await demoCatalogRepository.list({ ...filters, section });
         if (!cancelled) {
-          setItems(results.filter((item) => getSearchSection(item) === (section === 'own' ? 'own' : niche ? 'niche' : 'general')));
+          setItems(results.filter((item) => (!fragranceId || item.id === fragranceId) && getSearchSection(item) === (section === 'own' ? 'own' : niche ? 'niche' : 'general')));
         }
       } catch (err) {
         if (!cancelled) {
@@ -110,7 +113,7 @@ export function CatalogPage({ section = 'general', title, description, niche = f
     return () => {
       cancelled = true;
     };
-  }, [filters, section, niche]);
+  }, [filters, section, niche, fragranceId]);
 
   useEffect(() => {
     const scrollY: unknown = location.state?.ownCatalogScrollY;
@@ -311,7 +314,7 @@ export function CatalogPage({ section = 'general', title, description, niche = f
               {items.flatMap((item) => item.presentations
                     .filter((presentation) => (filters.format === 'all' || presentation.format === filters.format) && (filters.sizeMl === null || presentation.sizeMl === filters.sizeMl))
                     .map((presentation) => (
-                      <OwnPresentationCard key={presentation.id} item={item} presentation={presentation} section={section} niche={niche} returnSearch={buildFilterParams(filters).toString() ? `?${buildFilterParams(filters)}` : ''} />
+                      <OwnPresentationCard key={presentation.id} item={item} presentation={presentation} section={section} niche={niche} returnSearch={searchParams.toString() ? `?${searchParams}` : ''} />
                     )))}
             </div>
           )}

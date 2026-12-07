@@ -11,9 +11,10 @@ interface OwnPresentationCardProps {
   returnSearch: string;
   section?: 'own' | 'general';
   niche?: boolean;
+  returnToSearch?: boolean;
 }
 
-export function OwnPresentationCard({ item, presentation, returnSearch, section = 'own', niche = false }: OwnPresentationCardProps) {
+export function OwnPresentationCard({ item, presentation, returnSearch, section = 'own', niche = false, returnToSearch = false }: OwnPresentationCardProps) {
   const navigate = useNavigate();
   const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null);
   const format = presentation.format === 'bottle' ? 'Botella completa' : presentation.format === 'decant' ? 'Decant' : 'Presentación';
@@ -22,6 +23,7 @@ export function OwnPresentationCard({ item, presentation, returnSearch, section 
   const showImage = imageUrl && imageUrl !== failedImageUrl;
   const params = new URLSearchParams();
   if (returnSearch) params.set('volver', returnSearch);
+  if (returnToSearch) params.set('origen', 'buscar');
   const search = params.toString();
   const detailLocation = { pathname: `${section === 'own' ? '/perfumes-huelepectacular' : niche ? '/catalogo/nicho' : '/catalogo'}/producto/${encodeURIComponent(presentation.id)}`, search: search ? `?${search}` : '' };
 

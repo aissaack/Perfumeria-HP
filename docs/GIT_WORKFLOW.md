@@ -99,9 +99,11 @@ Este registro histórico conserva las ramas temporales aunque se eliminen. Los e
 | `feat/sticky-catalog-controls` | Controles del catálogo con posición fija durante el desplazamiento | Integrada y eliminada |
 | `feat/product-detail-pages` (nuevo ciclo) | Pruebas en los detalles de productos de la línea propia | Integrada y eliminada |
 | `feat/general-catalog` | Modificaciones en el catálogo general | Integrada y eliminada |
-| `feat/home-styles` | Estilos de la sección de inicio | En desarrollo |
+| `feat/home-styles` | Estilos de la sección de inicio | Integrada y eliminada |
 | `feat/general-catalog-filters` | reformular la sección del catálogo general | Integrada y eliminada |
 | `feat/niche-catalog-filters` | Separar Nicho y búsqueda global | Integrada y eliminada |
 | `feat/general-catalog-products` | Filtros y productos del catálogo general | Integrada y eliminada |
 | `feat/own-perfumes-visual` | Ajustes visuales de Perfumes Huelepectacular | Integrada y eliminada |
-| `feat/github-pages-deploy` | Preparar la demo para GitHub Pages | Integrada, pendiente de eliminación |
+| `feat/github-pages-deploy` | Preparar la demo para GitHub Pages | Integrada y eliminada |
+| `feat/search-without-button` | Evaluar el buscador de la navegación sin botón visible | Integrada y eliminada |
+| `feat/perfume-search-variants` | Mejorar la búsqueda de fragancias y variantes | Integrada y eliminada |
