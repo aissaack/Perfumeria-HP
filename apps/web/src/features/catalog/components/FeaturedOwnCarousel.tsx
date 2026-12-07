@@ -28,6 +28,7 @@ export function FeaturedOwnCarousel() {
   const [items, setItems] = useState<FragranceWithPresentations[] | null>(null);
   const [error, setError] = useState(false);
   const [edges, setEdges] = useState({ previous: false, next: false });
+  const [progress, setProgress] = useState(0);
   const track = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let active = true;
@@ -39,7 +40,11 @@ export function FeaturedOwnCarousel() {
   useEffect(() => {
     const element = track.current;
     if (!element) return;
-    const update = () => setEdges({ previous: element.scrollLeft > 1, next: element.scrollLeft + element.clientWidth < element.scrollWidth - 1 });
+    const update = () => {
+      const max = Math.max(0, element.scrollWidth - element.clientWidth);
+      setEdges({ previous: element.scrollLeft > 1, next: element.scrollLeft < max - 1 });
+      setProgress(max ? Math.min(100, Math.max(0, element.scrollLeft / max * 100)) : 0);
+    };
     const observer = new ResizeObserver(update);
     observer.observe(element);
     Array.from(element.children).forEach((child) => observer.observe(child));
@@ -65,6 +70,6 @@ export function FeaturedOwnCarousel() {
   return <div className="featured-carousel" role="region" aria-label="Selección de demostración de Perfumes Huelepectacular" aria-roledescription="carrusel">
     <div className="featured-carousel__header"><h3>Selección de demostración</h3></div>
     <div id="featured-own-track" className="featured-carousel__track" ref={track} tabIndex={0} aria-label="Perfumes seleccionados">{available.map(({ item, presentation }) => <FeaturedCard key={item.id} item={item} presentation={presentation} />)}</div>
-    {available.length > 1 && <div className="featured-carousel__controls"><button type="button" aria-label="Ver perfumes anteriores" aria-controls="featured-own-track" aria-disabled={!edges.previous} onClick={() => { if (edges.previous) move(-1); }}>←</button><button type="button" aria-label="Ver perfumes siguientes" aria-controls="featured-own-track" aria-disabled={!edges.next} onClick={() => { if (edges.next) move(1); }}>→</button></div>}
+    {available.length > 1 && <div className="featured-carousel__controls"><input className="featured-carousel__progress" type="range" min="0" max="100" step="1" value={progress} aria-label="Desplazamiento de perfumes" aria-controls="featured-own-track" onChange={(event) => { const element = track.current; if (element) element.scrollLeft = (element.scrollWidth - element.clientWidth) * Number(event.target.value) / 100; }} /><button type="button" aria-label="Ver perfumes anteriores" aria-controls="featured-own-track" aria-disabled={!edges.previous} onClick={() => { if (edges.previous) move(-1); }}>←</button><button type="button" aria-label="Ver perfumes siguientes" aria-controls="featured-own-track" aria-disabled={!edges.next} onClick={() => { if (edges.next) move(1); }}>→</button></div>}
   </div>;
 }
