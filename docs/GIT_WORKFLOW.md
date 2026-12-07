@@ -99,7 +99,7 @@ Este registro histórico conserva las ramas temporales aunque se eliminen. Los e
 | `feat/sticky-catalog-controls` | Controles del catálogo con posición fija durante el desplazamiento | Integrada y eliminada |
 | `feat/product-detail-pages` (nuevo ciclo) | Pruebas en los detalles de productos de la línea propia | Integrada y eliminada |
 | `feat/general-catalog` | Modificaciones en el catálogo general | Integrada y eliminada |
-| `feat/home-styles` | Estilos de la sección de inicio | En desarrollo |
+| `feat/home-styles` | Estilos de la sección de inicio | Integrada, pendiente de eliminación |
 | `feat/general-catalog-filters` | reformular la sección del catálogo general | Integrada y eliminada |
 | `feat/niche-catalog-filters` | Separar Nicho y búsqueda global | Integrada y eliminada |
 | `feat/general-catalog-products` | Filtros y productos del catálogo general | Integrada y eliminada |
