@@ -1,4 +1,4 @@
-.hp-header { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--border); background: var(--surface); }
+.hp-header { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--border); background: var(--surface); box-shadow: 0 2px 8px rgba(45, 35, 25, .06); }
 .hp-header__container { max-width: 1360px; margin: 0 auto; padding: 0.5rem 1rem; display: grid; grid-template-columns: 1fr auto; gap: 0.4rem 0.75rem; align-items: center; }
 .hp-header__brand-link { text-decoration: none; min-width: 0; }
 .hp-header__title { color: var(--text-h); font-weight: 650; font-size: clamp(1.1rem, 4vw, 1.4rem); letter-spacing: -0.02em; }

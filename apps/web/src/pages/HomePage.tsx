@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
+import { FeaturedOwnCarousel } from '../features/catalog/components/FeaturedOwnCarousel';
 import './HomePage.css';
 
 const QUICK_ACCESS = [
@@ -39,14 +40,12 @@ export function HomePage() {
             <div>
               <p className="home-featured__eyebrow">Línea propia</p>
               <h2 className="home-featured__title">Perfumes Huelepectacular</h2>
-              <p className="home-featured__text">
-                Colección exclusiva de demostración. Fragancias propias, claramente separadas del catálogo general.
-              </p>
             </div>
             <Link to="/perfumes-huelepectacular" className="home-hero__cta">
               Ver línea propia
             </Link>
           </div>
+          <FeaturedOwnCarousel />
         </section>
 
         <section className="home-section">

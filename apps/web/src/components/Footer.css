@@ -1,5 +1,5 @@
 .hp-footer {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid #d9d2ca;
   background: var(--bg-subtle);
   margin-top: var(--space-7);
 }
