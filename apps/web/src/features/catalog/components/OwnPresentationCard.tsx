@@ -42,8 +42,8 @@ export function OwnPresentationCard({ item, presentation, returnSearch, section 
           {section === 'general' && <span className="own-presentation-card__brand">{item.brand.name}</span>}
           {item.isDemoOffer && <span className="own-presentation-card__disclaimer">Oferta ficticia de demostración</span>}
           <h2>{item.name}</h2>
-          <p>{presentationLabel}</p>
-          <span className="own-presentation-card__price-label">{presentation.priceArs === null ? 'Precio pendiente de confirmación' : 'Precio ficticio'}</span>
+          <p className={presentation.format === 'decant' ? 'own-presentation-card__decant' : undefined}>{presentationLabel}</p>
+          <span className="own-presentation-card__price-label">{presentation.priceArs === null ? (section === 'general' && !returnToSearch ? 'Precio pendiente' : 'Precio pendiente de confirmación') : 'Precio ficticio'}</span>
           {presentation.priceArs !== null && <strong>{formatArs(presentation.priceArs)}</strong>}
         </div>
       </Link>

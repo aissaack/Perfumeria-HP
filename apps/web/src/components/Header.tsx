@@ -4,6 +4,7 @@ import { NavLink, useLocation, useNavigate } from 'react-router';
 import { getSearchSuggestions, searchCatalog, sectionLabels, sectionPaths } from '../services/catalog/searchCatalog';
 import type { SearchSuggestion } from '../services/catalog/searchCatalog';
 import './Header.css';
+import '../styles/theme-editorial.css';
 
 interface HeaderProps {
   demoLabel?: string;
@@ -92,5 +93,14 @@ export function Header({ demoLabel = 'Datos de demostración' }: HeaderProps) {
         <div className="hp-header__demo" aria-label={demoLabel}><span className="hp-header__demo-badge">Demo · {demoLabel}</span></div>
       </div>
     </header>
+  );
+}
+
+export function EditorialHeader() {
+  return (
+    <>
+      <p className="editorial-notice">Demo · Precios ficticios · Sin compra real</p>
+      <Header />
+    </>
   );
 }

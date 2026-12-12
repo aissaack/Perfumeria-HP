@@ -23,7 +23,7 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/buscar" element={<SearchPage />} />
-        <Route path="/perfumes-huelepectacular" element={<CatalogPage key="own" section="own" title="Perfumes Huelepectacular" description="Línea propia de demostración. Productos exclusivos de Huelepectacular, separados del catálogo general." />} />
+        <Route path="/perfumes-huelepectacular" element={<CatalogPage key="own" section="own" title="Perfumes Huelepectacular" />} />
         <Route path="/perfumes-huelepectacular/producto/:presentationId" element={<ProductDetailPage />} />
         <Route path="/catalogo" element={<GeneralCatalog />} />
         <Route path="/catalogo/nicho" element={<CatalogPage key="niche" section="general" niche />} />
