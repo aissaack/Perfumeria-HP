@@ -1,82 +1,99 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { FeaturedOwnCarousel } from '../features/catalog/components/FeaturedOwnCarousel';
+import { demoCatalogRepository } from '../services/catalog/demoCatalogRepository';
 import './HomePage.css';
 
 const QUICK_ACCESS = [
   { label: 'Diseñador', to: '/catalogo?classification=Dise%C3%B1ador' },
-  { label: 'Árabes', to: '/catalogo?classification=%C3%81rabes', filterKey: 'family', filterValue: 'Oriental amaderado' },
-  { label: 'Nicho', to: '/catalogo/nicho', filterKey: 'brandId', filterValue: 'demo-brand-4' },
-  { label: 'Decants', to: '/catalogo?format=decant', filterKey: 'format', filterValue: 'decant' },
-  { label: 'Alternativas económicas', to: '/catalogo?segment=Low%2FMid+Cost', filterKey: null, filterValue: null },
+  { label: 'Árabes', to: '/catalogo?classification=%C3%81rabes' },
+  { label: 'Nicho', to: '/catalogo/nicho' },
+  { label: 'Decants', to: '/catalogo?format=decant' },
+  { label: 'Alternativas económicas', to: '/catalogo?segment=Low%2FMid+Cost' },
 ];
+
+function Arrow() {
+  return (
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <path d="M2 12h19m-8-8 8 8-8 8" />
+    </svg>
+  );
+}
+
+function HeroImage() {
+  const [imageUrl, setImageUrl] = useState<string | null>();
+
+  useEffect(() => {
+    let active = true;
+    demoCatalogRepository.getById('demo-own-black-poison').then((item) => {
+      const decant = item?.presentations.find((p) => p.format === 'decant' && p.sizeMl === 5);
+      if (active) setImageUrl(decant?.imageUrl ?? null);
+    }).catch(() => { if (active) setImageUrl(null); });
+    return () => { active = false; };
+  }, []);
+
+  if (imageUrl === null) return null;
+
+  return (
+    <div className="home-hero__image">
+      {imageUrl && (
+        <img
+          src={imageUrl}
+          alt="Imagen de ejemplo de Black Poison de Huelepectacular junto a su decant de 5 ml"
+          fetchPriority="high"
+          onError={() => setImageUrl(null)}
+        />
+      )}
+    </div>
+  );
+}
 
 export function HomePage() {
   return (
     <div className="home-page">
-      <Header demoLabel="Datos de demostración" />
+      <p className="home-notice">Demo · Precios ficticios · Sin compra real</p>
+      <Header />
       <main className="home-page__main">
         <section className="home-hero">
+          <HeroImage />
           <div className="home-hero__content">
-            <p className="home-hero__eyebrow">Prototipo de rediseño · Nivel 1</p>
-            <h1 className="home-hero__title">Una perfumería cuidada, pensada para descubrir y probar</h1>
-            <p className="home-hero__subtitle">
-              Presentación clara de fragancias de diseñador, árabes, nicho y alternativas más económicas. Botella completa o decant, sin confusiones.
-            </p>
+            <h1>Probá fragancias<br /> en decant.</h1>
+            <p>Conocé el perfume en tu piel antes de elegir la botella.</p>
             <div className="home-hero__actions">
-              <Link to="/catalogo" className="home-hero__cta">
-                Ver catálogo
-              </Link>
-              <Link to="/catalogo?format=decant" className="home-hero__cta home-hero__cta--ghost">
-                Explorar decants
-              </Link>
+              <Link to="/catalogo?format=decant" className="home-hero__cta">Explorar decants <Arrow /></Link>
+              <Link to="/catalogo" className="home-link">Ver catálogo</Link>
             </div>
           </div>
         </section>
 
         <section className="home-section home-section--featured">
           <div className="home-featured">
-            <div>
-              <p className="home-featured__eyebrow">Línea propia</p>
-              <h2 className="home-featured__title">Perfumes Huelepectacular</h2>
-            </div>
-            <Link to="/perfumes-huelepectacular" className="home-hero__cta">
-              Ver línea propia
-            </Link>
+            <p>Línea propia</p>
+            <h2>Perfumes Huelepectacular</h2>
+            <Link to="/perfumes-huelepectacular" className="home-link">Ver línea propia <Arrow /></Link>
           </div>
           <FeaturedOwnCarousel />
         </section>
 
         <section className="home-section">
-          <header className="home-section__header">
-            <div>
-              <h2 className="home-section__title">Accesos rápidos</h2>
-              <p className="home-section__subtitle">Explorá por segmento con los filtros del catálogo</p>
-            </div>
-          </header>
+          <h2>Accesos rápidos</h2>
           <div className="home-quick">
             {QUICK_ACCESS.map((item) => (
-              <Link key={item.label} to={item.to} className="home-quick__item">
-                <span className="home-quick__label">{item.label}</span>
-                <span className="home-quick__arrow" aria-hidden="true">→</span>
+              <Link key={item.label} to={item.to} className="home-link">
+                {item.label} <Arrow />
               </Link>
             ))}
           </div>
         </section>
 
-        <section className="home-section home-section--subtle">
-          <div className="home-note">
-            <div>
-              <h2 className="home-note__title">Demo comercial, sin compra real</h2>
-              <p className="home-note__text">
-                Esta propuesta muestra una mejora en presentación, jerarquía y descubrimiento. Los precios son ficticios y el catálogo incluye datos de demostración; no refleja disponibilidad actual. La compra se realizaría por el canal acordado.
-              </p>
-            </div>
-            <Link to="/catalogo" className="home-hero__cta">
-              Ir al catálogo
-            </Link>
+        <section className="home-note">
+          <div>
+            <h2>Demo comercial, sin compra real</h2>
+            <p>Los precios son ficticios y la disponibilidad es ilustrativa.</p>
           </div>
+          <Link to="/catalogo" className="home-link">Ir al catálogo <Arrow /></Link>
         </section>
       </main>
       <Footer />
