@@ -67,9 +67,34 @@ export function FeaturedOwnCarousel() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     element.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: reduced ? 'instant' : 'smooth' });
   }
-  return <div className="featured-carousel" role="region" aria-label="Selección de demostración de Perfumes Huelepectacular" aria-roledescription="carrusel">
-    <div className="featured-carousel__header"><h3>Selección de demostración</h3></div>
-    <div id="featured-own-track" className="featured-carousel__track" ref={track} tabIndex={0} aria-label="Perfumes seleccionados">{available.map(({ item, presentation }) => <FeaturedCard key={item.id} item={item} presentation={presentation} />)}</div>
-    {available.length > 1 && <div className="featured-carousel__controls"><input className="featured-carousel__progress" type="range" min="0" max="100" step="1" value={progress} aria-label="Desplazamiento de perfumes" aria-controls="featured-own-track" onChange={(event) => { const element = track.current; if (element) element.scrollLeft = (element.scrollWidth - element.clientWidth) * Number(event.target.value) / 100; }} /><button type="button" aria-label="Ver perfumes anteriores" aria-controls="featured-own-track" aria-disabled={!edges.previous} onClick={() => { if (edges.previous) move(-1); }}>←</button><button type="button" aria-label="Ver perfumes siguientes" aria-controls="featured-own-track" aria-disabled={!edges.next} onClick={() => { if (edges.next) move(1); }}>→</button></div>}
-  </div>;
+  const canScroll = edges.previous || edges.next;
+
+  return (
+    <div className="featured-carousel" role="region" aria-label="Selección de demostración de Perfumes Huelepectacular" aria-roledescription="carrusel">
+      <div className="featured-carousel__header"><h3>Selección de demostración</h3></div>
+      <div id="featured-own-track" className="featured-carousel__track" ref={track} tabIndex={canScroll ? 0 : undefined} aria-label="Perfumes seleccionados">
+        {available.map(({ item, presentation }) => <FeaturedCard key={item.id} item={item} presentation={presentation} />)}
+      </div>
+      {canScroll && (
+        <div className="featured-carousel__controls">
+          <input
+            className="featured-carousel__progress"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value={progress}
+            aria-label="Desplazamiento de perfumes"
+            aria-controls="featured-own-track"
+            onChange={(event) => {
+              const element = track.current;
+              if (element) element.scrollLeft = (element.scrollWidth - element.clientWidth) * Number(event.target.value) / 100;
+            }}
+          />
+          <button type="button" aria-label="Ver perfumes anteriores" aria-controls="featured-own-track" aria-disabled={!edges.previous} onClick={() => { if (edges.previous) move(-1); }}>←</button>
+          <button type="button" aria-label="Ver perfumes siguientes" aria-controls="featured-own-track" aria-disabled={!edges.next} onClick={() => { if (edges.next) move(1); }}>→</button>
+        </div>
+      )}
+    </div>
+  );
 }

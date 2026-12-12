@@ -35,5 +35,101 @@
 .own-presentation-card--general .own-presentation-card__brand { color: var(--text-h); font-size: 1.13rem; line-height: 1.25; font-weight: 750; overflow-wrap: anywhere; }
 .own-presentation-card--general .own-presentation-card__content h2 { font-size: 1rem; font-weight: 600; }
 
-.catalog-page--own .own-presentation-card,
-.catalog-page--own .own-presentation-card__image { background: #fff; }
+.editorial-page .own-presentation-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.editorial-page .own-presentation-card__link:focus-visible { outline-offset: 4px; }
+
+.editorial-page .own-presentation-card__image {
+  aspect-ratio: 1.18;
+  background: #f5ede4;
+  isolation: isolate;
+}
+
+.editorial-page .own-presentation-card__image img {
+  mix-blend-mode: multiply;
+}
+
+.editorial-page .own-presentation-card__content {
+  display: block;
+  padding: .5rem 0 0;
+  font-size: clamp(.85rem, 1.45vw, 1.3rem);
+}
+
+.editorial-page .own-presentation-card__disclaimer {
+  font-size: .75rem;
+  color: #69554a;
+}
+
+.editorial-page .own-presentation-card__content h2 {
+  margin-top: .15rem;
+  font: 650 clamp(1rem, 1.95vw, 1.7rem)/1.2 var(--sans);
+}
+
+.editorial-page .own-presentation-card__link:is(:hover, :focus-visible) h2 {
+  color: var(--accent-strong);
+}
+
+.editorial-page .own-presentation-card__content p {
+  margin-block: .35rem;
+  font-size: inherit;
+  text-wrap: balance;
+}
+
+.editorial-page .own-presentation-card__content .own-presentation-card__decant {
+  color: #974308;
+  font-weight: 600;
+}
+
+.editorial-page .own-presentation-card__price-label {
+  font-size: inherit;
+  padding: 0;
+}
+
+.editorial-page .own-presentation-card__content strong {
+  font: inherit;
+  white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .editorial-page .own-presentation-card__content h2 { min-height: 2.4em; }
+  .editorial-page .own-presentation-card__content p { min-height: 2.8em; }
+  .editorial-page .own-presentation-card__price-label { display: block; }
+}
+
+@media (min-width: 360px) {
+  .editorial-page .own-presentation-card__price-label:not(:last-child)::after {
+    content: ' · ';
+  }
+}
+
+@media (min-width: 1100px) {
+  .editorial-page .own-presentation-card__image { aspect-ratio: 1.45; }
+}
+
+.editorial-page .own-presentation-card--general .own-presentation-card__brand {
+  display: block;
+  margin-top: .2rem;
+  font: 700 clamp(1.1rem, 2vw, 1.75rem)/1.2 var(--sans);
+}
+
+.editorial-page .own-presentation-card--general .own-presentation-card__content h2 {
+  font: inherit;
+}
+
+.editorial-page .own-presentation-card--general .own-presentation-card__price-label {
+  color: #69554a;
+}
+
+.catalog-page--niche .own-presentation-card__image {
+  background: var(--paper);
+}
+
+.catalog-page--niche .own-presentation-card__image img {
+  mix-blend-mode: normal;
+}
