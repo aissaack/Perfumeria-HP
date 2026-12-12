@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { Header } from '../components/Header';
+import { EditorialHeader } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { FeaturedOwnCarousel } from '../features/catalog/components/FeaturedOwnCarousel';
 import { demoCatalogRepository } from '../services/catalog/demoCatalogRepository';
@@ -52,9 +52,8 @@ function HeroImage() {
 
 export function HomePage() {
   return (
-    <div className="home-page">
-      <p className="home-notice">Demo · Precios ficticios · Sin compra real</p>
-      <Header />
+    <div className="home-page editorial-page">
+      <EditorialHeader />
       <main className="home-page__main">
         <section className="home-hero">
           <HeroImage />
