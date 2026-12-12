@@ -1,81 +1,14 @@
-/* Tema del detalle de producto de la línea propia */
-
-.catalog-page--own-theme {
-  --bg: #f3f5f6;
-  --bg-subtle: #e9eef0;
-  --surface: #ffffff;
-  --text: #4f5f68;
-  --text-h: #202a31;
-  --border: #c5cfd4;
-  --control-border: #758993;
-  --shadow: 0 6px 20px -14px rgba(32, 42, 49, 0.3);
-  --accent: #405a6b;
-  --accent-strong: #405a6b;
-  --accent-bg: #e5ecef;
-  --radius-lg: 8px;
-  --radius-md: 6px;
-  background: var(--bg);
-  color: var(--text);
-}
-
-.catalog-page--own-theme .hp-header {
-  background: rgba(255, 255, 255, 0.98);
-  border-bottom: 1px solid var(--border);
-}
-
-.catalog-page--own-theme .hp-header__title {
+.product-detail--own .product-detail__brand {
+  text-transform: uppercase;
+  font-size: .8rem;
   color: var(--text-h);
+  letter-spacing: .18em;
+  font-weight: 500;
 }
 
-.catalog-page--own-theme .hp-header__subtitle {
-  color: var(--text);
-}
-
-.catalog-page--own-theme .hp-header__nav-link {
-  color: var(--text);
-}
-
-.catalog-page--own-theme .hp-header__nav-link:hover,
-.catalog-page--own-theme .hp-header__nav-link:focus-visible {
-  color: var(--text-h);
-}
-
-.catalog-page--own-theme .hp-header__nav-link.is-active {
-  color: var(--text-h);
-}
-
-.catalog-page--own-theme .hp-header__nav-link.is-active::after {
-  background: linear-gradient(90deg, transparent 0%, var(--accent) 50%, transparent 100%);
-}
-
-.catalog-page--own-theme .hp-header__nav-link--highlight {
-  color: var(--text-h);
-}
-
-.catalog-page--own-theme .hp-header__demo-badge {
-  background: var(--accent-bg);
-  border-color: var(--border);
-  color: var(--text-h);
-}
-
-.catalog-page--own-theme .hp-footer {
-  background: var(--bg);
-  border-top: 1px solid var(--border);
-}
-
-.catalog-page--own-theme .hp-footer__brand,
-.catalog-page--own-theme .hp-footer__text,
-.catalog-page--own-theme .hp-footer__disclaimer {
-  color: var(--text);
-}
-
-.catalog-page--own-theme :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .catalog-page--own-theme * {
-    transition: none !important;
-  }
+.product-detail--own .product-detail__content h1 {
+  font: italic 400 clamp(2.55rem, 5vw, 5rem)/1.04 var(--serif);
+  letter-spacing: -.05em;
+  color: var(--accent-strong);
+  overflow-wrap: anywhere;
 }

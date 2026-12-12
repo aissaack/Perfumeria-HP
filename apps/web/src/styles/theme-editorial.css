@@ -12,6 +12,26 @@
   line-height: 1.4;
 }
 
+.catalog-page--general,
+.product-detail--general {
+  --paper: #fff;
+  --accent-strong: #602b16;
+}
+
+.catalog-page--niche,
+.product-detail--niche {
+  --paper: #fff;
+  --border: #e5e1dd;
+  --accent-strong: #864c17;
+}
+
+.catalog-page--niche .catalog-page__main,
+.product-detail--niche .product-detail__main {
+  --text: #241f1c;
+  --text-h: #241f1c;
+  color: var(--text);
+}
+
 .editorial-notice {
   margin: 0;
   padding: .4rem 1rem;

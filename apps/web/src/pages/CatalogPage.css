@@ -41,23 +41,6 @@
   --radius-md: 4px;
 }
 
-.catalog-page--general {
-  --paper: #fff;
-  --accent-strong: #602b16;
-}
-
-.catalog-page--niche {
-  --paper: #fff;
-  --border: #e5e1dd;
-  --accent-strong: #864c17;
-}
-
-.catalog-page--niche .catalog-page__main {
-  --text: #241f1c;
-  --text-h: #241f1c;
-  color: var(--text);
-}
-
 .catalog-page.editorial-page .catalog-page__main {
   max-width: none;
   padding: clamp(1.25rem, 3vw, 3rem) var(--gutter) var(--space-7);
